@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Aramorais Mobile",
+    "slug": "aramorais-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+
+    "icon": "./AramoraisMobile/assets/logo.png",
+
+    "splash": {
+      "image": "./AramoraisMobile/assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+
+    "assetBundlePatterns": ["**/*"],
+
+    "platforms": ["android", "ios"]
+  }
+}
