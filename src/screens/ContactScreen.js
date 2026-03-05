@@ -1,7 +1,7 @@
 import React, { useState, useContext } from "react";
-import { View, TextInput, TouchableOpacity, Text, ScrollView } from "react-native";
+import { View, TextInput, TouchableOpacity, Text, ScrollView, Platform} from "react-native";
 import { Linking } from "react-native";
-import MapView, { Marker } from "react-native-maps";
+import MapComponent from "../components/map/MapComponent";
 
 import { ThemeContext } from "../context/ThemeContext";
 import { createGlobalStyles } from "../styles/globalStyles";
@@ -20,8 +20,12 @@ export default function ContactScreen() {
   const [message, setMessage] = useState("");
 
   function handleCall() {
+    if (Platform.OS === "web") {
+      window.location.href = "tel:+5511999999999";
+    } else {
     Linking.openURL("tel:+5511999999999");
   }  
+}
 
   function handleSend() {
 
@@ -86,24 +90,7 @@ export default function ContactScreen() {
         <Text style={styles.buttonText}>Call</Text>
       </TouchableOpacity>
       
-      <MapView
-        style={{ width: "100%", height: 250, marginTop: 20, borderRadius: 12 }}
-        initialRegion={{
-          latitude: -23.55052,
-          longitude: -46.633308,
-          latitudeDelta: 0.01,
-          longitudeDelta: 0.01
-        }}
-      >
-        <Marker
-          coordinate={{
-            latitude: -23.55052,
-            longitude: -46.633308
-          }}
-          title="Aramorais"
-          description="Nossa localização"
-        />
-      </MapView>
+     <MapComponent  />
 
       <Footer />
 

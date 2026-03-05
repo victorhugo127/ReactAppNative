@@ -25,8 +25,6 @@ const [services, setServices] = useState([
     favorite: false,
   },
 
-  // ➕ NOVOS SERVIÇOS
-
   {
     id: "3",
     title: "E-commerce Platform",
@@ -105,9 +103,22 @@ const [services, setServices] = useState([
     await saveFavorites(favoritesIds);
   }
 
+  async function clearAllFavorites() {
+
+  const updated = services.map(service => ({
+    ...service,
+    favorite: false
+  }));
+
+  setServices(updated);
+
+  await saveFavorites([]);
+}
+
+
   return (
     <ServicesContext.Provider
-      value={{ services, toggleFavorite }}
+      value={{ services, toggleFavorite, clearAllFavorites }}
     >
       {children}
     </ServicesContext.Provider>

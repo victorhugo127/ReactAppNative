@@ -8,15 +8,15 @@ import { createGlobalStyles } from "../styles/globalStyles";
 export default function SettingsScreen() {
 
   const { colors, dark, toggleTheme } = useContext(ThemeContext);
-  const { services } = useContext(ServicesContext);
+  const { clearAllFavorites } = useContext(ServicesContext);
+
 
   const styles = createGlobalStyles(colors);
 
   function clearFavorites() {
-    // Apenas remove flag de favorito localmente
-    services.forEach(service => service.favorite = false);
+    clearAllFavorites();
     alert("Favoritos limpos!");
-  }
+}
 
   return (
     <ScrollView style={styles.screen}>

@@ -5,16 +5,16 @@
     "version": "1.0.0",
     "orientation": "portrait",
 
-    "icon": "./AramoraisMobile/assets/logo.png",
+    "icon": "./assets/logo.png",
 
     "splash": {
-      "image": "./AramoraisMobile/assets/logo.png",
+      "image": "./assets/logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
 
     "assetBundlePatterns": ["**/*"],
 
-    "platforms": ["android", "ios"]
+    "platforms": ["android", "ios", "web"]
   }
 }
